@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA by Prince Rakib </title>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VTNHF7TQMV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VTNHF7TQMV');
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background-color: #030303; overflow: hidden; font-family: 'Hind Siliguri', 'Inter', sans-serif; color: #fff; }
+        .video-js { width: 100% !important; height: 100% !important; background-color: transparent; }
+
+        /* =========================================
+           ULTRA PREMIUM CONTROL BAR
+           ========================================= */
+        .video-js .vjs-control-bar {
+            background: rgba(10, 15, 30, 0.85) !important;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 140, 255, 0.15); border-radius: 40px !important;
+            bottom: 30px !important; left: 50% !important; transform: translateX(-50%) !important;
+            width: calc(100% - 60px) !important; max-width: 850px !important; height: 56px !important;
+            display: flex !important; align-items: center !important; padding: 0 15px !important;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .video-js .vjs-button { width: 44px !important; height: 44px !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 50% !important; margin: 0 4px !important; transition: all 0.2s ease; background: transparent !important; color: #00d2ff !important; }
+        .video-js .vjs-button:hover { background: rgba(0, 140, 255, 0.2) !important; color: #fff !important; }
+        .video-js .vjs-icon-placeholder:before { font-size: 1.6em !important; line-height: 1 !important; display: flex; align-items: center; justify-content: center; }
+        .video-js .vjs-volume-panel { display: flex !important; align-items: center !important; width: auto !important; }
+        .video-js .vjs-volume-panel .vjs-volume-control { display: flex !important; align-items: center !important; height: 100% !important; }
+        .video-js .vjs-picture-in-picture-control { margin-left: auto !important; }
+
+        /* Custom LIVE Badge - Glowing Blue Theme */
+        .video-js .vjs-live-control {
+            width: auto !important; height: 34px !important; padding: 0 14px !important;
+            margin: 0 5px 0 10px !important; background: rgba(0, 140, 255, 0.1) !important;
+            border: 1px solid rgba(0, 140, 255, 0.3); border-radius: 20px !important;
+            display: flex !important; align-items: center !important; pointer-events: none;
+        }
+        .video-js .vjs-live-display {
+            font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.5px;
+            color: #ffffff !important; display: flex !important; align-items: center !important; text-transform: uppercase;
+        }
+        .video-js .vjs-live-display::before {
+            content: ''; display: inline-block; width: 8px; height: 8px;
+            background-color: #00d2ff; border-radius: 50%; margin-right: 8px;
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.8); animation: pulse-dot 1.5s infinite;
+        }
+        @keyframes pulse-dot {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(0, 210, 255, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 210, 255, 0); }
+        }
+
+        /* Live Viewer Counter Styling - Premium Blue */
+        .vjs-view-counter {
+            display: flex !important; align-items: center !important;
+            color: #00ffcc !important; font-size: 13px !important; font-weight: 700 !important;
+            background: rgba(0, 255, 204, 0.1) !important; padding: 0 12px !important;
+            height: 34px !important; border-radius: 20px !important;
+            border: 1px solid rgba(0, 255, 204, 0.25) !important; margin-left: 5px !important;
+        }
+        .vjs-view-counter svg { margin-right: 6px; }
+        .vjs-progress-control, .vjs-current-time, .vjs-time-divider, .vjs-duration, .vjs-remaining-time { display: none !important; }
+
+        /* Social Box (Responsive & Premium) */
+        .social-box {
+            position: absolute; top: 30px; left: 30px; z-index: 999;
+            display: flex; flex-direction: column; gap: 10px; background: rgba(10, 12, 18, 0.7);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); padding: 14px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        .social-btn { display: flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 12px; font-size: 13px; font-weight: 700; color: #fff; text-decoration: none; transition: 0.25s ease-in-out; }
+        
+        /* Golden Support Button */
+        .btn-support { background: rgba(255, 170, 0, 0.12); border: 1px solid rgba(255, 170, 0, 0.45); color: #ffb74d; text-shadow: 0 0 5px rgba(255, 170, 0, 0.2); }
+        .btn-support:hover { background: linear-gradient(135deg, #ff9800, #ffaa00); color: #111; box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3); }
+        
+        /* Telegram Blue Button */
+        .btn-tg { background: rgba(0, 140, 255, 0.15); border: 1px solid rgba(0, 140, 255, 0.45); color: #6fc8ff; }
+        .btn-tg:hover { background: linear-gradient(135deg, #0088cc, #00a2ff); color: #fff; box-shadow: 0 4px 15px rgba(0, 140, 255, 0.3); }
+
+        /* Server Box - Premium Blue Theme */
+        .server-box { 
+            position: absolute; top: 30px; right: 30px; z-index: 999;
+            display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; 
+            background: rgba(10, 12, 18, 0.7); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            padding: 8px 14px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        .server-btn {
+            background: transparent; color: #bbb; padding: 9px 18px;
+            border-radius: 30px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.25s; border: none;
+        }
+        .server-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+        .server-btn.active {
+            background: linear-gradient(135deg, #0066ff, #00a2ff); color: #fff; box-shadow: 0 4px 15px rgba(0, 102, 255, 0.45); font-weight: 700;
+        }
+
+        /* Content Locker CSS */
+        #content-locker { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); z-index: 99999; display: none; align-items: center; justify-content: center; }
+        .locker-box { background: linear-gradient(145deg, rgba(15, 20, 30, 0.98), rgba(8, 10, 15, 0.99)); border: 1px solid rgba(0, 140, 255, 0.15); padding: 50px 35px; border-radius: 30px; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 40px rgba(0, 140, 255, 0.15); max-width: 420px; width: 90%; position: relative; overflow: hidden; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes popIn { 0% { transform: scale(0.8) translateY(20px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+        .locker-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #0066ff, #00ffcc, #0066ff); box-shadow: 0 2px 15px rgba(0, 210, 255, 0.5); }
+        .lock-icon { background: linear-gradient(135deg, rgba(0, 140, 255, 0.15), rgba(0, 255, 204, 0.05)); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; color: #00d2ff; border: 1px solid rgba(0, 140, 255, 0.25); animation: iconPulse 2s infinite; }
+        @keyframes iconPulse { 0% { box-shadow: 0 0 0 0 rgba(0, 140, 255, 0.4); } 70% { box-shadow: 0 0 0 20px rgba(0, 140, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 140, 255, 0); } }
+        .locker-box h2 { font-size: 26px; margin: 0 0 12px; color: #fff; font-weight: 700; letter-spacing: 0.5px; }
+        .locker-box p { font-size: 16px; color: #b5c0d0; margin: 0 0 35px; line-height: 1.6; font-weight: 500; }
+        .locker-tg-btn { display: flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(135deg, #0088cc, #0066ff); color: #fff; padding: 16px 20px; border-radius: 16px; font-weight: 700; text-decoration: none; border: none; width: 100%; font-size: 18px; cursor: pointer; transition: all 0.25s ease; font-family: 'Hind Siliguri', sans-serif; box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3); }
+        .locker-tg-btn:hover { background: linear-gradient(135deg, #0099ff, #0055e0); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 102, 255, 0.4); }
+        .countdown-text { font-size: 18px; font-weight: 700; color: #00ffcc; display: none; margin-top: 25px; background: rgba(0, 255, 204, 0.08); padding: 14px; border-radius: 12px; border: 1px solid rgba(0, 255, 204, 0.2); }
+
+        /* =========================================
+           MOBILE RESPONSIVE & ORIENTATION CONTROLS 📱
+           ========================================= */
+        
+        /* ল্যান্ডস্কেপ (Landscape Mode) বা ফুলস্ক্রিনে সোশ্যাল বক্স সম্পূর্ণ হাইড থাকবে */
+        @media (orientation: landscape) {
+            .social-box { display: none !important; }
+        }
+
+        @media (max-width: 768px) {
+            /* পোর্ট্রেট মোডে সোশ্যাল বক্স উপরে সুন্দরভাবে ফিট থাকবে */
+            .social-box { top: 15px; left: 15px; right: 15px; padding: 10px; transform: scale(0.9); transform-origin: top center; flex-direction: row; justify-content: center; gap: 8px; }
+            .social-btn { padding: 8px 12px; font-size: 11px; border-radius: 8px; flex: 1; justify-content: center; white-space: nowrap; }
+            
+            .server-box { 
+                top: auto; bottom: 85px; right: 50%; transform: translateX(50%);
+                width: 90%; flex-direction: row; flex-wrap: nowrap;
+                justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch;
+                padding: 6px 10px; border-radius: 25px;
+            }
+            .server-box::-webkit-scrollbar { display: none; }
+            .server-btn { white-space: nowrap; padding: 7px 14px; font-size: 12px; }
+            
+            .video-js .vjs-control-bar { width: 94% !important; bottom: 15px !important; height: 48px !important; padding: 0 5px !important; border-radius: 30px !important; }
+            .video-js .vjs-button { width: 36px !important; height: 36px !important; margin: 0 2px !important; }
+            .video-js .vjs-icon-placeholder:before { font-size: 1.4em !important; }
+            .video-js .vjs-live-control { margin: 0 2px 0 5px !important; padding: 0 8px !important; height: 28px !important; }
+            .vjs-view-counter { padding: 0 8px !important; font-size: 11px !important; height: 28px !important; margin-left: 2px !important; }
+            
+            .locker-box { padding: 40px 25px; }
+            .locker-box h2 { font-size: 22px; }
+            .locker-box p { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="content-locker">
+    <div class="locker-box">
+        <div class="lock-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <h2>স্ট্রিমিং আনলক করুন! 👇👇👇</h2>
+        <p>আমাদের অফিসিয়াল টেলিগ্রাম চ্যানেলে জয়েন করে এক্ষুনি আনলক করুন প্রিমিয়াম লাইভ স্ট্রিমিং!</p>
+        <button id="tgLockerBtn" class="locker-tg-btn" onclick="startUnlockProcess()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.287 5.906c-.778.324-2.334.994-4.666 2.01-.378.15-.577.298-.595.442-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294.26.006.549-.1.868-.32 2.179-1.471 3.304-2.214 3.374-2.23.05-.012.12-.026.166.016.047.041.042.12.037.141-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8.154 8.154 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629.093.06.183.125.27.187.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.426 1.426 0 0 0-.013-.315.337.337 0 0 0-.114-.217.526.526 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09z"/></svg>
+            টেলিগ্রাম চ্যানেলে জয়েন করুন
+        </button>
+        <div id="lockerCountdown" class="countdown-text">অটো ভেরিফাই হচ্ছে... <span id="countNumber">৫</span> সেকেন্ড</div>
+    </div>
+</div>
+
+<!-- সোশ্যাল বক্স (ক্লোজ বাটন রিমুভড, পোর্ট্রেটে শো করবে এবং ল্যান্ডস্কেপে অটো হাইড হবে) -->
+<div class="social-box" id="socialWidget">
+    <a href="https://t.me/SpRAIsupport " target="_blank" class="social-btn btn-support">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+        Prince Rakib 
+    </a>
+    <a href="https://t.me/EarnlyTech1" target="_blank" class="social-btn btn-tg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.287 5.906c-.778.324-2.334.994-4.666 2.01-.378.15-.577.298-.595.442-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294.26.006.549-.1.868-.32 2.179-1.471 3.304-2.214 3.374-2.23.05-.012.12-.026.166.016.047.041.042.12.037.141-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8.154 8.154 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629.093.06.183.125.27.187.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.426 1.426 0 0 0-.013-.315.337.337 0 0 0-.114-.217.526.526 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09z"/></svg>
+        Join Telegram
+    </a>
+</div>
+
+<div class="server-box">
+    <button id="btn-0" class="server-btn active" onclick="changeServer('https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-3/0/master_2000.m3u8?hdntl=Expires=1782103892~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AduQTZ8C0PzucqnCy2vMFoZSsm7PgSD5B6iDzGC2DmiTOI1nL9Xbd9my4aIBH5ethyWuBb-Umm-xTt-LeZATeTNhicgN', 0)">Server 1</button>
+    <button id="btn-1" class="server-btn" onclick="changeServer('https://tahmidx.rezvionecuptea88.workers.dev/', 1)">Server 2</button>
+    <button id="btn-2" class="server-btn" onclick="changeServer('https://vfdbdfbd.pages.dev/1782026820/a53f9e05f06e40ac8e5f9587b1635a97/gpxt_CNcZUFERy55M1NK_IW3esDPaysyi2lBCIbszZU/fox-sports-1.m3u8', 2)">Server 3</button>
+    <button id="btn-3" class="server-btn" onclick="changeServer('https://vfdbdfbd.pages.dev/1782026971/fcaa2905438e4b498cdd74e6fc7e694c/7QCc9hBVg6cq70vfKVblq98-vd3wfOGIbuEtxtYtbOY/beinsportsmax2-sa.m3u8', 3)">Server 4</button>
+</div>
+
+<video id="live-player" class="video-js vjs-default-skin vjs-big-play-centered" controls autoplay muted playsinline preload="auto">
+    <source src="https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-3/0/master_2000.m3u8?hdntl=Expires=1782103892~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AduQTZ8C0PzucqnCy2vMFoZSsm7PgSD5B6iDzGC2DmiTOI1nL9Xbd9my4aIBH5ethyWuBb-Umm-xTt-LeZATeTNhicgN" type="application/x-mpegURL">
+</video>
+
+<script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+<script>
+    // ==========================================
+    // CONTENT LOCKER LOGIC
+    // ==========================================
+    function startUnlockProcess() {
+        window.open('https://t.me/EarnlyTech1', '_blank'); 
+        document.getElementById('tgLockerBtn').style.display = 'none';
+        
+        var cdDiv = document.getElementById('lockerCountdown');
+        cdDiv.style.display = 'block';
+        var countSpan = document.getElementById('countNumber');
+        
+        var count = 5;
+        var bnNumbers = ['০', '১', '২', '৩', '৪', '৫'];
+        
+        var timer = setInterval(function() {
+            count--;
+            countSpan.innerText = bnNumbers[count];
+            if(count <= 0) {
+                clearInterval(timer);
+                localStorage.setItem('isPremiumUnlocked', 'true');
+                location.reload(); 
+            }
+        }, 1000);
+    }
+
+    // ==========================================
+    // PLAYER LOGIC
+    // ==========================================
+    var serverList = [
+        "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026-3/0/master_2000.m3u8?hdntl=Expires=1782103892~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Signature=AduQTZ8C0PzucqnCy2vMFoZSsm7PgSD5B6iDzGC2DmiTOI1nL9Xbd9my4aIBH5ethyWuBb-Umm-xTt-LeZATeTNhicgN",
+        "https://tahmidx.rezvionecuptea88.workers.dev/",
+        "https://vfdbdfbd.pages.dev/1782026820/a53f9e05f06e40ac8e5f9587b1635a97/gpxt_CNcZUFERy55M1NK_IW3esDPaysyi2lBCIbszZU/fox-sports-1.m3u8",
+        "https://vfdbdfbd.pages.dev/1782026971/fcaa2905438e4b498cdd74e6fc7e694c/7QCc9hBVg6cq70vfKVblq98-vd3wfOGIbuEtxtYtbOY/beinsportsmax2-sa.m3u8"
+    ];
+    var currentServerIndex = 0;
+    var isSwitching = false; 
+
+    var player = videojs('live-player', {
+        html5: { vhs: { overrideNative: true, allowCrossfileNaming: true } },
+        muted: true,
+        controlBar: {
+            children: [
+                'playToggle',
+                'volumePanel',
+                'liveDisplay', 
+                'pictureInPictureToggle', 
+                'fullscreenToggle'
+            ]
+        }
+    });
+
+    player.ready(function() {
+        if (!localStorage.getItem('isPremiumUnlocked')) {
+            document.getElementById('content-locker').style.display = 'flex';
+            player.pause(); 
+        } else {
+            document.getElementById('content-locker').style.display = 'none';
+            player.muted(true);
+            player.play();
+        }
+
+        var liveDisplay = document.querySelector('.vjs-live-control');
+        if(liveDisplay) {
+            var counterHTML = `
+                <div class="vjs-view-counter" title="Watching Now">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    <span id="liveViewerCount">1.2K</span>
+                </div>
+            `;
+            liveDisplay.insertAdjacentHTML('afterend', counterHTML);
+
+            function formatK(num) {
+                if (num >= 1000) {
+                    return (num / 1000).toFixed(1) + 'K';
+                }
+                return num.toString();
+            }
+
+            let baseViewers = 1450 + Math.floor(Math.random() * 400); 
+            const viewerEl = document.getElementById('liveViewerCount');
+            
+            function updateViewers() {
+                let change = Math.floor(Math.random() * 60) - 20; 
+                baseViewers += change;
+                if(viewerEl) viewerEl.innerText = formatK(baseViewers);
+                setTimeout(updateViewers, 3000 + Math.random() * 4000); 
+            }
+            updateViewers();
+        }
+    });
+
+    function changeServer(url, index) {
+        if (index === 0 && currentServerIndex !== 0) {
+            window.location.reload(); 
+            return;
+        }
+
+        currentServerIndex = index;
+        isSwitching = true; 
+        
+        document.querySelectorAll('.server-btn').forEach(btn => btn.classList.remove('active'));
+        var activeBtn = document.getElementById('btn-' + index);
+        if(activeBtn) activeBtn.classList.add('active');
+        
+        player.error(null); 
+        player.pause();
+        
+        player.src({ src: url, type: 'application/x-mpegURL' });
+        player.load(); 
+        
+        player.play().then(function() {
+            isSwitching = false;
+        }).catch(function(error) {
+            console.log("Autoplay blocked: ", error);
+            setTimeout(function() { isSwitching = false; }, 2000);
+        });
+    }
+
+    player.on('error', function() {
+        if (isSwitching) return; 
+        var nextServerIndex = currentServerIndex + 1;
+        if (nextServerIndex < serverList.length) {
+            isSwitching = true;
+            setTimeout(function() {
+                changeServer(serverList[nextServerIndex], nextServerIndex);
+            }, 2000);
+        }
+    });
+</script>
+</body>
+</html>
